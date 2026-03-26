@@ -1,0 +1,60 @@
+﻿@model List<PortfolioAnalysis.Models.Calculation>
+
+<h2>Portfolio Calculation Results</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <script>
+        alert('No loans found for selected countries');
+    </script>
+}
+else
+{
+    <table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Portfolio</th>
+            <th>Total Outstanding</th>
+            <th>Total Collateral</th>
+            <th>Scenario Collateral</th>
+            <th hidden>Recovery Rate</th>
+            <th hidden>LGD</th>
+            <th>Expected Loss</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PortName</td>
+                <td>@item.TotalOutstandingAmount.ToString("N2")</td>
+                <td>@item.TotalCollateral.ToString("N2")</td>
+                <td>@item.TotalScenarioCollateral.ToString("N2")</td>
+                <td hidden>@item.RecoveryRate</td>
+                <td hidden>@item.LGD</td>
+                <td>@item.TotalExpectedLoss.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Back button -->
+
+
+<style>
+    .table th, .table td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f9f9f9;
+    }
+
+    .btn-secondary {
+        margin-top: 10px;
+        background-color: #28a745;
+    }
+</style>
+}
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to Input</a>

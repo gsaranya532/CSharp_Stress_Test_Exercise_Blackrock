@@ -1,0 +1,41 @@
+﻿@model List<PortfolioAnalysis.Models.Database.CalculationLog>
+
+<h2 class="mb-3">History</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">
+        No scenario runs available.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Run Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var run in Model)
+            {
+                <tr>
+                    <td>
+                        @run.RunDateTime.ToString("dd-MMM-yyyy HH:mm")
+                    </td>
+
+                   
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@run.RunId"
+                           class="btn btn-sm btn-primary">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

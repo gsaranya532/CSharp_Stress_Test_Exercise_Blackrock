@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <History>True|2026-03-23T16:44:51.8689937Z||;True|2026-03-23T16:42:01.1313404+00:00||;True|2026-03-23T16:40:33.7539357+00:00||;False|2026-03-23T16:37:10.4519683+00:00||;True|2026-03-23T16:36:33.5960285+00:00||;False|2026-03-23T16:34:42.2520071+00:00||;True|2026-03-23T16:29:28.8914322+00:00||;True|2026-03-23T16:10:44.9771723+00:00||;True|2026-03-23T16:06:50.0507706+00:00||;True|2026-03-23T16:04:22.0327434+00:00||;True|2026-03-23T15:55:48.7356015+00:00||;True|2026-03-23T15:45:38.0599557+00:00||;True|2026-03-23T15:36:48.6578966+00:00||;True|2026-03-23T15:09:05.2774765+00:00||;True|2026-03-23T14:54:26.2275332+00:00||;True|2026-03-23T13:49:52.9087214+00:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

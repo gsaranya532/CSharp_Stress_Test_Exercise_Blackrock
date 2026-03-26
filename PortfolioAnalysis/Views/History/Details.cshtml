@@ -1,0 +1,47 @@
+﻿@model PortfolioAnalysis.Models.Database.CalculationLog
+
+<h3>Country Inputs</h3>
+<table class="table table-bordered table-hover" >
+    <thead class="table-dark">
+        <tr>
+            <th>Country</th>
+            <th>% Changed</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var input in Model.Inputs)
+        {
+            <tr>
+                <td>@input.CountryCode</td>
+                <td>@input.PercentageChange</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Aggregated Portfolio Results</h3>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Portfolio</th>           
+            <th>Total OutStanding</th>
+            <th>Total Collateral</th>
+            <th>Scenario Collateral</th>
+            <th>Expected Loss</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var result in Model.Results)
+        {
+            <tr>
+                <td>@result.PortfolioName</td>
+                <td>@result.TotalLoanAmount.ToString("N2")</td>
+                <td>@result.TotalCollateralValue.ToString("N2")</td>
+                <td>@result.ScenarioCollateralValue.ToString("N2")</td>
+                <td>@result.ExpectedLoss.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-sm btn-primary">Back to Runs</a>
